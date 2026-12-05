@@ -1,6 +1,6 @@
 # Gemini TTS Bridge extension for OpenChamber
 
-OpenAI-compatible text-to-speech proxy and voice audition extension for OpenChamber (requires OpenChamber `>=2.7.0`). Lets OpenChamber use Gemini TTS upstreams (such as LiteLLM) through a local OpenAI-compatible endpoint while providing a **Gemini Voices** panel to browse, filter, and preview voices.
+OpenAI-compatible text-to-speech proxy and voice audition extension for OpenChamber (requires OpenChamber `>=2.9.0`). Lets OpenChamber use Gemini TTS upstreams (such as LiteLLM) through a local OpenAI-compatible endpoint while providing a **Gemini Voices** panel to browse, filter, and preview voices.
 
 ## Setup
 

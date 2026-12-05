@@ -255,7 +255,7 @@ function wsola(samples, speed, sampleRate = 24000) {
           continue;
         let diff = 0;
         for (let i = 0;i < hopOut; i += 4) {
-          const d = samples[candIdx + i] - output[refIdx + i];
+          const d = (samples[candIdx + i] ?? 0) - (output[refIdx + i] ?? 0);
           diff += Math.abs(d);
           if (diff >= minDiff)
             break;
@@ -269,8 +269,9 @@ function wsola(samples, speed, sampleRate = 24000) {
     const startIdx = inPos + bestOffset;
     for (let i = 0;i < winSize; i++) {
       if (startIdx + i < samples.length && outPos + i < output.length) {
-        output[outPos + i] += samples[startIdx + i] * window[i];
-        weights[outPos + i] += window[i];
+        const w = window[i] ?? 0;
+        output[outPos + i] = (output[outPos + i] ?? 0) + (samples[startIdx + i] ?? 0) * w;
+        weights[outPos + i] = (weights[outPos + i] ?? 0) + w;
       }
     }
     inPos += hopIn;
@@ -278,8 +279,9 @@ function wsola(samples, speed, sampleRate = 24000) {
   }
   const result = new Int16Array(outPos);
   for (let i = 0;i < outPos; i++) {
-    const w = weights[i];
-    const val = w > 0.0001 ? output[i] / w : output[i];
+    const w = weights[i] ?? 0;
+    const out = output[i] ?? 0;
+    const val = w > 0.0001 ? out / w : out;
     result[i] = Math.max(-32768, Math.min(32767, Math.round(val)));
   }
   return result;
